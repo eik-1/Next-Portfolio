@@ -1,0 +1,26 @@
+media:
+    input: public/notes
+    output: /notes
+content:
+    - name: notes
+      label: Notes
+      type: collection
+      path: content/notes
+      subfolders: false
+      format: yaml-frontmatter
+      filename:
+          template: "{primary}.md"
+          field: create
+      fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: summary, label: Short description, type: string }
+          - { name: image, label: Archive thumbnail, type: image }
+          - name: date
+            label: Publication date
+            type: date
+            required: true
+            options:
+                format: yyyy-MM-dd
+          - { name: tags, label: Tags, type: string, list: true }
+          - { name: draft, label: Draft, type: boolean, default: true }
+          - { name: body, label: Writing, type: rich-text, required: true }

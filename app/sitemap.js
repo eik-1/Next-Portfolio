@@ -1,3 +1,4 @@
+import { notes } from "@/app/_lib/notes"
 import { site } from "@/app/_data/site"
 import { projects } from "@/app/_data/work"
 
@@ -11,6 +12,7 @@ export default function sitemap() {
             changeFrequency: "monthly",
             priority: p === "" ? 1 : 0.7,
         })),
+        ...notes().map(({ href }) => ({ url: site.url + href })),
         ...projects.map((p) => ({
             url: `${site.url}/project/${p.slug}`,
             changeFrequency: "yearly",

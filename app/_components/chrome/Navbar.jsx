@@ -11,6 +11,7 @@ const LINKS = [
     { href: "/work", label: "Work" },
     { href: "/about", label: "About" },
     { href: "/library", label: "Library" },
+    { href: "/blogs", label: "Notes" },
 ]
 
 const active = (path, href) =>
@@ -18,7 +19,7 @@ const active = (path, href) =>
     path.startsWith(`${href}/`) ||
     (href === "/work" && path.startsWith("/project"))
 
-/** Quiet top bar: your name on the left, three links and the ambient music switch on the right. Nothing fixed, nothing glassy. */
+/** Quiet top bar: your name on the left, links and the ambient music switch on the right. Nothing fixed, nothing glassy. */
 export default function Navbar() {
     const path = usePathname()
     return (
@@ -39,7 +40,7 @@ export default function Navbar() {
                 </Link>
                 <nav
                     aria-label="Primary"
-                    className="flex items-center gap-5 font-sans text-ui"
+                    className="flex items-center gap-2.5 min-[390px]:gap-5 font-sans text-ui"
                 >
                     {LINKS.map((l) => (
                         <Link
@@ -64,7 +65,10 @@ export default function Navbar() {
                             )}
                         </Link>
                     ))}
-                    <span aria-hidden className="h-3 w-px bg-line-2" />
+                    <span
+                        aria-hidden
+                        className="hidden h-3 w-px bg-line-2 min-[390px]:block"
+                    />
                     <AmbientButton />
                 </nav>
             </header>
