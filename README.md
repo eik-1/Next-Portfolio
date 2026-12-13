@@ -4,6 +4,7 @@ The personal site of Sarthak Rawat: a static Next.js site in a quiet, literary s
 
 - **Home:** a koi pond drawn in code behind the intro (feed the fish), live words that open small cards, a record player that plays previews of the songs I'm on repeat with, a reading stack and a pixel clock.
 - **Work:** experience and projects from the résumé, interactive architecture diagrams, skills that cross-highlight the work they were used in, and GitHub activity.
+- **Notes:** a chronological writing archive with optional tags. The pixel typewriter picks a random article from the current selection.
 - **Library:** a bookshelf you can browse.
 - **Footer:** a Japanese maple, grown in code, dropping red leaves onto still water.
 - **Header:** a tiny pixel record that switches on generated ambient music.
@@ -46,12 +47,24 @@ DESIGN.md        The design system: tokens, components, motion, rules
 
 ## Editing content
 
-Everything editable lives in [`app/_data/`](app/_data):
+Portfolio data lives in [`app/_data/`](app/_data):
 
 - **`site.js`:** name, summary, availability line, résumé link, socials and skills.
 - **`work.js`:** experience and projects. Each project gets a case study at `/project/[slug]`.
 - **`library.js`:** books (the shelf and the reading stack) and `records`, the songs shown on the site.
 - **`github.json`:** generated snapshot; don't edit by hand.
+
+### Publishing notes
+
+After this configuration is on GitHub, sign into [Pages CMS](https://app.pagescms.org/) with GitHub and grant access to Next-Portfolio. Select the branch your host deploys.
+
+1. Open **Notes** and create a new entry. Add a title, publication date and optional tags. The filename becomes the URL, so keep it stable.
+2. Write in the visual editor. Add photos, quotes or fenced code as needed. Leave **Draft** on while editing.
+3. Turn **Draft** off and save when ready. Pages CMS commits the file to GitHub. A host connected to that branch will publish it on the next successful build. The date controls ordering only.
+
+Drafts are excluded from the normal export, but anyone with repository access can read the files. Uploaded media is public on the site even for drafts. Keep private writing elsewhere.
+
+You can also edit Markdown in `content/notes/`. To preview drafts locally run `PREVIEW_NOTES=1 npm run dev` and open `/blogs`. Never enable this flag on a public deployment. The published archive shows an illustrated empty state until the first post goes live. An optional summary and square thumbnail appear in the archive. Insert larger images directly in the article body with descriptive alt text.
 
 ### Songs
 

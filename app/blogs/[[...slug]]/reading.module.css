@@ -1,0 +1,82 @@
+.prose {
+    margin-top: 3rem;
+    font-size: clamp(1.125rem, 1rem + 0.4vw, 1.25rem);
+    line-height: 1.64;
+    overflow-wrap: anywhere;
+}
+.prose :where(p, ul, ol, blockquote, pre, table) {
+    margin-block: 1.2em;
+}
+.prose :where(h1, h2, h3, h4, h5, h6) {
+    font-size: 1.2em;
+    line-height: 1.25;
+    margin: 2em 0 0.6em;
+    text-wrap: balance;
+}
+.prose :where(h1, h2) {
+    font-size: var(--text-title);
+}
+.prose a {
+    text-decoration: underline;
+    text-decoration-color: var(--line-2);
+    text-underline-offset: 0.18em;
+}
+.prose a:hover {
+    text-decoration-color: var(--red);
+}
+.prose ul {
+    list-style: disc;
+}
+.prose ol {
+    list-style: decimal;
+}
+.prose :where(ul, ol) {
+    padding-left: 1.35em;
+}
+.prose li::marker {
+    color: var(--soft);
+}
+.prose blockquote {
+    padding-left: 1em;
+    border-left: 2px solid var(--red);
+    font-style: italic;
+    color: var(--soft);
+}
+.prose :where(pre, code) {
+    background: var(--tile);
+    border-radius: var(--radius-sm);
+}
+.prose code {
+    font-size: 0.78em;
+    padding: 0.12em 0.28em;
+}
+.prose pre {
+    padding: 1.25rem;
+    overflow: auto;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    border-radius: var(--radius-md);
+}
+.prose pre code {
+    padding: 0;
+    font-size: inherit;
+}
+.prose table {
+    display: block;
+    overflow: auto;
+    font: var(--text-ui)/1.6 var(--font-sans-face);
+}
+.prose :where(td, th) {
+    border-bottom: 1px solid var(--line-2);
+    padding: 0.6em 1em;
+    min-width: 7em;
+}
+.prose hr {
+    border-color: var(--line-2);
+    margin: 2em auto;
+    width: 4em;
+}
+.prose img {
+    margin: 2em auto;
+    border-radius: var(--radius-md);
+}
